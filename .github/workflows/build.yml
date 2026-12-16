@@ -1,0 +1,28 @@
+name: Build RDR2 PS4 PRX Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: openorbis/toolchain:latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build PRX with OpenOrbis
+        run: |
+          export OO_PS4_TOOLCHAIN=/usr/local/OpenOrbis/PS4Toolchain
+          make
+
+      - name: Upload Compiled PRX
+        uses: actions/upload-artifact@v4
+        with:
+          name: RDR2-PS4-ModMenu-PRX
+          path: rdr2_ultimate.prx
+          
